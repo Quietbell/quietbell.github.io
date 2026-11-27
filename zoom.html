@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png"><title>Threadbell for Zoom Team Chat: documentation</title><meta name="description" content="Send Jira issue updates to Zoom Team Chat channels with filters, digests, personal alerts and a delivery log. Setup guide and troubleshooting."><main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="index.html">Documentation</a><a href="guides.html">Guides</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Threadbell: Zoom Team Chat notifications for Jira</h1>
+<p>Threadbell sends Jira issue updates to Zoom Team Chat channels. You decide which events, from which issues, go to which channel. It runs on Atlassian Forge and posts through Zoom's own Incoming Webhook app.</p>
+<p><a class="cta" href="https://marketplace.atlassian.com/search?query=threadbell">Find Threadbell on the Atlassian Marketplace</a> <span class="muted">Free for up to 10 users.</span></p>
+
+<h2>Set up your first rule</h2>
+<ol>
+<li>In the <a href="https://marketplace.zoom.us/">Zoom App Marketplace</a>, add the free <b>Incoming Webhook</b> app (made by Zoom). Your Zoom admin may have to allow it once for the account.</li>
+<li>In the <b>Zoom desktop or mobile app</b>, open the channel and type <code>/inc connect jira</code>. The web version of Team Chat does not run <code>/inc</code> commands. The Incoming Webhook bot answers with an <b>endpoint URL</b> and a <b>verification token</b>.</li>
+<li>In Jira, open <b>Settings (gear) → Apps</b> and choose <b>Zoom Team Chat notifications</b> in the sidebar (Jira admins), or <b>Project settings → Zoom Team Chat</b> (project admins).</li>
+<li>Pick a starting point or <b>Start from scratch</b>, then paste the endpoint and the token.</li>
+<li>Select <b>Send a test message</b>. A sample message should appear in the channel. Choose the events and filters, then save.</li>
+</ol>
+
+<h2>What you can send</h2>
+<ul>
+<li><b>Rules:</b> issue created, status changed, resolved, assigned, priority changed, commented, other fields updated, deleted; sprint started or completed; version released. Filter by project, issue type, priority, from/to status or any JQL.</li>
+<li><b>Messages:</b> a rich message with the fields you choose (status, priority, assignee, reporter, labels, components, sprint, request type, SLA), or one compact line. Urgent issues get a red side bar. Five languages.</li>
+<li><b>Digests:</b> a daily message listing the issues of a JQL filter, grouped by status, assignee or priority, plus an hourly SLA watch for Jira Service Management.</li>
+<li><b>Personal alerts:</b> each person can get private alerts in a channel of their own (assigned to me, mentioned, comments and status changes on my issues, issues I watch) from <b>Apps → My Zoom alerts</b>.</li>
+<li><b>Jira Automation:</b> add a destination in the Automation tab, then use the action <b>Send Zoom Team Chat message</b> in any rule, with smart values.</li>
+<li><b>Less noise:</b> group rapid updates of the same issue, quiet hours with a morning summary, and a pause button for incidents or holidays.</li>
+</ul>
+
+<h2>Security and privacy</h2>
+<ul>
+<li>Issues with a security level are never sent unless the rule, digest or destination allows it. Restricted comments and internal notes never leave Jira.</li>
+<li>Endpoints and tokens are stored as encrypted secrets in your site's Forge storage and are never shown again on screen.</li>
+<li>Personal alerts only reach people Jira lets open the issue.</li>
+<li>Details: <a href="privacy.html">privacy policy</a>.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><b>"/inc" posts a plain message:</b> you are in the web version of Team Chat. Use the Zoom desktop or mobile app.</li>
+<li><b>"Zoom refused the verification token":</b> the connection was removed or changed. Type <code>/inc connect jira</code> again and paste the new endpoint and token.</li>
+<li><b>"This Zoom endpoint no longer exists":</b> the channel was disconnected (<code>/inc disconnect</code>) or the Incoming Webhook app was removed. Connect it again.</li>
+<li>Every message, and the reason for any failure, is listed in the <b>Delivery log</b> tab. A rule that cannot post for a day triggers a warning in another of your channels.</li>
+</ul>
+
+<h2>Good to know</h2>
+<ul>
+<li>Zoom's Incoming Webhook does not support threads or @mentions: each update is its own message. Use grouping to keep a busy channel calm.</li>
+<li>Messages are posted by the Incoming Webhook app, under the name Zoom gives it.</li>
+</ul>
+
+<h2>Support</h2>
+<p>Write to <a href="mailto:support@quietbell.app">support@quietbell.app</a>. We answer within two business days.</p>
+</main>
