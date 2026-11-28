@@ -26,6 +26,8 @@
 <tr><td>Commented</td><td>A comment is added.</td></tr>
 <tr><td>Updated</td><td>Other fields change. Ranking and time tracking changes are ignored.</td></tr>
 <tr><td>Deleted</td><td>An issue is deleted.</td></tr>
+<tr><td>Sprint started, Sprint completed</td><td>A sprint of a board in the rule's projects starts or ends (goal and dates on the card).</td></tr>
+<tr><td>Version released</td><td>A version is released in one of the rule's projects.</td></tr>
 </table>
 
 <h2>Filters</h2>
@@ -42,16 +44,47 @@
 <li><b>One thread per issue</b>: follow-ups for the same issue go in the same thread.</li>
 <li><b>Mention @all</b> for the priorities you choose.</li>
 <li><b>Include description</b> when an issue is created.</li>
+<li><b>Fields on the card</b>: status, priority, assignee, reporter, type, due date, labels, components, sprint, and for Jira Service Management the request type and the SLA clocks (red when breached).</li>
+<li><b>Language of the messages</b>: English, French, German, Spanish or Portuguese, per rule. The settings screen stays in English.</li>
+<li><b>Mention people</b>: the assignee and the people @mentioned in a comment or description are @mentioned in the space, so Google Chat notifies them. Each person saves their Google id once in <b>My Google Chat alerts</b>; the person who made the change is never mentioned.</li>
+</ul>
+
+<h2>Less noise</h2>
+<ul>
+<li><b>Group rapid updates</b>: changes and comments on one issue are held 2 to 15 minutes, then sent as one message in the issue's thread. New and deleted issues are always sent at once.</li>
+<li><b>Quiet hours</b>: nothing at night or at lunch, in the time zone you pick; when they end, one summary lists what changed, or nothing at all if you prefer.</li>
+<li><b>Bursts</b>: after 15 messages in a minute for one rule (bulk edit, import), the rest arrives 90 seconds later as one summary.</li>
+<li><b>Pause all</b>: one click holds every rule for 1 hour, 4 hours, until tomorrow 8:00 or until you resume. Each rule then gets one summary; digests, sprint and release messages, personal alerts and Automation messages are skipped meanwhile.</li>
+</ul>
+
+<h2>Jira Automation action</h2>
+<p>In the <b>Automation</b> tab, a Jira admin adds destinations (a name and a webhook). In any Jira Automation rule, add the action <b>Send Google Chat message</b>, pick a destination and write the message with smart values such as <code>{{issue.key}}</code>. People who build rules see the destination names only, never the webhook URLs. Put <code>{{issue.key}}</code> in the thread field to post in the thread Threadbell already opened for that issue.</p>
+
+<h2>Security levels and restricted content</h2>
+<ul>
+<li>Issues with a <b>security level</b> are never sent to a team space, a digest, a quiet-hours summary or an Automation destination, unless that rule, digest or destination has the box "Also send issues that have a security level" ticked.</li>
+<li>Comments restricted to a role or a group and Jira Service Management <b>internal notes</b> never leave Jira.</li>
+<li>Personal alerts only reach people Jira lets open the issue.</li>
+<li>Text typed in issues cannot @mention a whole space or show a disguised link in Google Chat.</li>
 </ul>
 
 <h2>Daily digests</h2>
-<p>Open the <b>Digests</b> tab to send one summary a day to a space: choose the projects (or a JQL filter limited to them), the days, the hour in your time zone and how to group the issues (status, assignee, priority or none). An empty digest is not sent. Project admins manage digests for their own project.</p>
+<p>Open the <b>Digests</b> tab to send one summary a day to a space: choose the projects (or a JQL filter limited to them), the days, the hour in your time zone and how to group the issues (status, assignee, priority or none). An empty digest is not sent. Project admins manage digests for their own project. Templates cover the usual needs (open bugs, due today or tomorrow, overdue, stuck for a week, unassigned, weekly review, SLA at risk); <b>Send now</b> shows the result at once. A digest can also run every hour between two hours of the day (watch mode) and announce each issue only once, for example an SLA alert for Jira Service Management.</p>
 
 <h2>Personal alerts</h2>
 <p>Each person can open <b>My Google Chat alerts</b> (Apps menu in Jira), paste a webhook of their own space or direct-message space and choose: assigned to me, mentioned, comments and status changes on my issues, and issues I watch. Threadbell checks with Jira that the person can open the issue before sending anything. Your own changes never alert you. A site admin can turn personal alerts off in the <b>Personal alerts</b> tab.</p>
 
+<h2>Insights, duplicate, export and import</h2>
+<ul>
+<li><b>Insights</b> reads the last 30 days of deliveries: messages per rule, noisiest issues, busiest hours and weekdays, what triggers messages and why some failed.</li>
+<li><b>Duplicate</b> copies a rule or a digest with the same space; paste another webhook in the copy to point it elsewhere.</li>
+<li><b>Export and Import</b> move rules and digests between sites as a JSON text that holds no webhook. Imported items wait, switched off, until you paste a webhook, or go live at once if you paste one at import time.</li>
+<li><b>Weekly recap</b>: once a week, one message tells the team what Threadbell delivered, what failed and which issues were busiest.</li>
+<li><b>Watchdog</b>: a rule that cannot post for a day triggers one warning in another healthy space; a rule silent for a week while issues changed is flagged "Quiet for a week".</li>
+</ul>
+
 <h2>Delivery log and troubleshooting</h2>
-<p>The <b>Delivery log</b> tab lists the latest messages and the reason for any failure.</p>
+<p>The <b>Delivery log</b> tab lists the last 500 messages (30 days) with the reason for any failure, and the history of settings changes: who created, edited, switched or deleted a rule, digest or destination, who paused and resumed.</p>
 <table>
 <tr><th>Message</th><th>What to do</th></tr>
 <tr><td>Webhook not found</td><td>The webhook or the space was deleted. Create a new webhook and update the rule.</td></tr>
