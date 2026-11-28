@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png">
+<title>@mention the assignee in Google Chat from Jira</title>
+<meta name="description" content="How to make a Jira notification in Google Chat @mention the assignee or the people named in a comment: why webhooks cannot mention by e-mail, how to find a Google user id, and how Threadbell does it.">
+<link rel="canonical" href="https://quietbell.github.io/mention-assignee-google-chat-jira.html">
+<main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="index.html">Documentation</a><a href="guides.html">Guides</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>@mention the assignee in Google Chat when a Jira issue changes</h1>
+<p class="muted">Updated 28 November 2026 · 4 min read</p>
+<p>A message in a shared space is easy to miss. A message that starts with <b>@Ana</b> rings Ana's phone. This guide explains what Google Chat webhooks can and cannot do about mentions, and the two-minute setup that makes "assigned to you" actually reach the person.</p>
+
+<h2>What a webhook can mention</h2>
+<ul>
+<li><code>&lt;users/all&gt;</code> works: everyone in the space is notified. Fine for a Highest-priority bug, too loud for anything else.</li>
+<li><code>&lt;users/EMAIL&gt;</code> does <b>not</b> work from a webhook. The text is posted as is, nobody is pinged. Only Chat apps (not webhooks) can resolve e-mail addresses.</li>
+<li><code>&lt;users/123456789012345678901&gt;</code> (the 21-digit Google user id) <b>works</b>: Google Chat turns it into a real @mention chip and notifies the person.</li>
+</ul>
+<p class="note">Jira knows the assignee's Atlassian account, not their Google id. Something has to map one to the other. With a plain Automation webhook you would hard-code ids in the rule, one per person. Threadbell lets each person save their own id once.</p>
+
+<h2>Find your Google user id (once)</h2>
+<ol>
+<li>Open the People API "Try it" page for <code>people.get</code>: <a href="https://developers.google.com/people/api/rest/v1/people/get" rel="nofollow">developers.google.com/people/api/rest/v1/people/get</a>.</li>
+<li>In <b>resourceName</b> type <code>people/me</code>, in <b>personFields</b> type <code>metadata</code>, click Execute and sign in with your Workspace account.</li>
+<li>In the answer, copy the number after <code>"id": "</code> under <code>sources</code> (type PROFILE). It is 21 digits.</li>
+</ol>
+<p>Alternative without the API: in Google Chat in a browser, open your profile card and look at the link of your avatar; the number after <code>user/human/</code> is the same id.</p>
+
+<h2>Setting it up in Threadbell</h2>
+<ol>
+<li>Each person opens <b>My Google Chat alerts</b> (Apps menu in Jira), section <b>Let team messages mention me</b>, pastes the id, <b>Save</b>. This works even if they do not use personal alerts.</li>
+<li>A Jira admin edits the rule of the team space and ticks <b>Mention people</b>.</li>
+</ol>
+<p>From then on, messages of that rule start with the @mention of the <b>assignee</b> and of the people <b>@mentioned in the comment or in the description</b>, up to ten. The person who made the change is never mentioned (you know what you just did), and nothing is mentioned on a deleted issue. Grouped updates mention the assignee too.</p>
+
+<h2>What it looks like</h2>
+<pre>@Ana  OPS-12 · Checkout fails on Safari
+Bob changed the status: In Progress → Done
+Status Done · Priority High · Assignee Ana          [ Open OPS-12 ]</pre>
+
+<h2>Doing it with Jira Automation instead</h2>
+<p>You can put <code>&lt;users/ID&gt;</code> in the body of a "Send web request" action, but the id has to be chosen by the rule: one branch per assignee, or a lookup table in a custom field. It works for a team of three; it does not survive the first new hire.</p>
+
+<h2>Related</h2>
+<ul>
+<li><a href="jira-google-chat-quiet-hours.html">Quiet hours for Jira notifications in Google Chat</a></li>
+<li><a href="jira-automation-google-chat-card.html">Jira Automation to Google Chat: a card template that works</a></li>
+</ul>
+<footer class="muted">Threadbell is made by Quietbell. Jira and Atlassian are trademarks of Atlassian. Google Chat is a trademark of Google LLC. This site is not affiliated with or endorsed by Atlassian or Google.</footer></main>

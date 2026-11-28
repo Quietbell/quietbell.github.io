@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png">
+<title>Jira Service Management SLA alerts in Google Chat, every hour</title>
+<meta name="description" content="Get a Google Chat message when a Jira Service Management request breaches its SLA or is about to, once per request, only during working hours. JQL included.">
+<link rel="canonical" href="https://quietbell.github.io/jira-sla-breach-alert-google-chat.html">
+<main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="index.html">Documentation</a><a href="guides.html">Guides</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>SLA alerts for Jira Service Management in Google Chat</h1>
+<p class="muted">Updated 28 November 2026 · 3 min read</p>
+<p>A support team does not need to see every request in Google Chat. It needs one message at the right moment: <i>this request is about to breach its SLA</i>. Jira's own notifications go to e-mail, and a daily digest at 9:00 is too late for a two-hour SLA. This guide sets up an alert that is checked every hour and says each request once.</p>
+
+<h2>The query</h2>
+<p>In Jira Service Management, the SLA clocks are searchable. This JQL finds the requests that already breached, or will within two hours:</p>
+<p><code>("Time to resolution" = breached() OR "Time to resolution" &lt; remaining("2h")) AND statusCategory != Done</code></p>
+<p class="note">Test it first in Jira's issue search. Replace "Time to resolution" by "Time to first response" (or the exact name of your SLA) if that is the clock you watch.</p>
+
+<h2>Set it up with Threadbell (3 minutes)</h2>
+<ol>
+<li>Project settings (or Jira settings, for all projects) → <b>Google Chat → Digests → New digest</b>.</li>
+<li>In <i>Start from a template</i>, pick <b>SLA alert, checked every hour</b>. It fills the query above, working days, 8:00 to 18:00.</li>
+<li>Paste the webhook of your support space (Google Chat: <i>Apps &amp; integrations → Add webhooks</i>) and press <b>Send now</b> to see the message.</li>
+<li>Save. Every hour in the window, Threadbell runs the query and posts the requests it has not already announced.</li>
+</ol>
+
+<h2>What makes it quiet</h2>
+<ul>
+<li><b>Once per request.</b> "Only issues that were not already sent in the last 2 days" is ticked by default. A request that stays at risk is not repeated every hour.</li>
+<li><b>Nothing when there is nothing.</b> If no request matches, no message is sent.</li>
+<li><b>Working hours only.</b> Pick the days and the first and last hour, in your time zone.</li>
+<li><b>Each card shows the clocks.</b> The remaining time or the breach is written next to the request, the most urgent first.</li>
+<li><b>Confidential requests stay in Jira.</b> Issues with a security level are left out unless you tick the option on that digest.</li>
+</ul>
+
+<h2>Limits to know</h2>
+<ul>
+<li>The check runs once an hour, not at the second a clock hits zero. For a clock that matters to the minute, use a shorter warning window (for example <code>remaining("3h")</code>).</li>
+<li>The search runs as the app, not as a person: use names, not <code>currentUser()</code>.</li>
+<li>Jira Service Management is required for the SLA fields. Without it, use the "Stuck for a week" or "Waiting on us" templates.</li>
+</ul>
+
+<p class="muted">Related: <a href="jira-daily-digest-google-chat.html">daily digests</a> · <a href="jira-service-management-google-chat.html">Jira Service Management in Google Chat</a> · <a href="jira-google-chat-quiet-hours.html">quiet hours</a>.</p>
+</main>

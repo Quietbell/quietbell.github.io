@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png">
+<title>Measure Jira notification noise in Google Chat</title>
+<meta name="description" content="Before muting the Jira space in Google Chat, measure it: messages per day, share per rule, noisiest issues, peak hours. Five numbers that tell you which rule to fix, and how Threadbell's Insights tab shows them.">
+<link rel="canonical" href="https://quietbell.github.io/jira-notification-noise-insights.html">
+<main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="index.html">Documentation</a><a href="guides.html">Guides</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Measure Jira notification noise in Google Chat before you mute it</h1>
+<p class="muted">Updated 28 November 2026 · 4 min read</p>
+<p>"Too many notifications" is a feeling. "Rule <i>Live updates</i> sends 66 % of the messages, OPS-14 alone got 31 cards last week, and 40 % of everything lands between 21:00 and 23:00" is a plan. Here are the five numbers to look at, and what each one tells you to change.</p>
+
+<h2>1. Messages per day, and the share that failed</h2>
+<p>Thirty days of counts give you the baseline. A space that gets 15 cards a day is readable; 150 is not. Failures matter too: a 3 % failure rate is a broken webhook or a rate limit, not noise.</p>
+
+<h2>2. Share per rule</h2>
+<p>One rule usually makes most of the noise. If "All updates in OPS" is 70 % of the volume, narrow <b>that</b> rule: fewer events (drop "Other field updated"), a JQL filter, or <b>grouping</b> of rapid changes. Leave the others alone.</p>
+
+<h2>3. The noisiest issues</h2>
+<p>Ten issues often account for a third of the messages: a ticket a bot comments on every build, an epic that collects every sub-task change, an issue two people edit in turns for an hour. The fix is per issue (ignore Automation, group updates) or per process (stop using that ticket as a chat).</p>
+
+<h2>4. Triggers</h2>
+<p>Which events fire: created, status changed, comments, assignee, "other field". Comments and "other field updated" are the usual culprits. A comment on an issue I follow is useful to me, less so to a 40-person space: move it to <b>personal alerts</b>.</p>
+
+<h2>5. Weekday and hour</h2>
+<p>A space that peaks at 22:00 has a time-zone problem or a bot problem. Either way: <a href="jira-google-chat-quiet-hours.html">quiet hours</a> with a morning summary. A Monday peak is the sprint planning: a <a href="jira-daily-digest-google-chat.html">digest</a> at 9:00 beats 50 live cards at 10:00.</p>
+
+<h2>Where to read these numbers in Threadbell</h2>
+<p>Open <b>Settings → Apps → Google Chat notifications → Insights</b>. The tab is computed from the delivery log (last 500 messages, 30 days) and shows: messages, % delivered, this week and per day; share per rule; the ten noisiest issues; triggers; weekday and hour bars in your time zone; failure reasons; and a one-line hint when quiet hours or grouping would cut the volume. Nothing leaves your site: the numbers are computed in your browser from the log the app already keeps.</p>
+<pre>Last 30 days · 412 messages · 100 % delivered · 97 this week
+By rule      Live updates 66 % · Critical bugs 21 % · Support queue 13 %
+Noisiest     OPS-14 (31) · HELP-4 (19) · OPS-108 (12) …
+By hour      08 ▂ 09 ▅ 10 ▇ 11 ▆ … 21 █ 22 ▇ 23 ▃
+Hint         40 % of messages arrive after 20:00: quiet hours with a morning summary would cut the noise.</pre>
+
+<h2>What to do with the numbers</h2>
+<ol>
+<li>Fix the biggest rule first (share per rule).</li>
+<li>Then the ten noisiest issues (ignore Automation, group updates).</li>
+<li>Then the clock (quiet hours, digest).</li>
+<li>Re-read Insights a week later. Aim for a space people stop muting.</li>
+</ol>
+
+<h2>Related</h2>
+<ul>
+<li><a href="jira-google-chat-quiet-hours.html">Quiet hours for Jira notifications in Google Chat</a></li>
+<li><a href="google-chat-webhook-rate-limit-jira.html">Google Chat webhook rate limit and Jira bursts</a></li>
+</ul>
+<footer class="muted">Threadbell is made by Quietbell. Jira and Atlassian are trademarks of Atlassian. Google Chat is a trademark of Google LLC. This site is not affiliated with or endorsed by Atlassian or Google.</footer></main>

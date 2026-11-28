@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png">
+<title>Copy Jira to Google Chat rules between sites</title>
+<meta name="description" content="Move your Jira to Google Chat notification rules from a sandbox to production, or to a second site: export as JSON without webhooks, import, paste one webhook, switch on. Also: duplicate a rule in one click.">
+<link rel="canonical" href="https://quietbell.github.io/copy-jira-google-chat-rules-between-sites.html">
+<main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="index.html">Documentation</a><a href="guides.html">Guides</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Copy Jira → Google Chat rules between sites (sandbox to production, or a second site)</h1>
+<p class="muted">Updated 28 November 2026 · 3 min read</p>
+<p>You tuned twelve rules and three digests on the sandbox. Now production. Re-creating them by hand takes an afternoon and you will forget the JQL on one of them. Here is how to move them in five minutes, and why the webhooks must travel separately.</p>
+
+<h2>Why webhooks never travel with the rules</h2>
+<p>A Google Chat webhook URL is a secret: anyone who has it can post in the space. An export file ends up in a ticket, an e-mail, a shared drive. So a safe export contains the <b>rules</b> (name, events, filters, options, schedule) and <b>no webhook</b>. Each imported rule then needs its webhook pasted on the new site, once.</p>
+
+<h2>Export</h2>
+<ol>
+<li>On the source site, open <b>Settings → Apps → Google Chat notifications</b>.</li>
+<li>Click <b>Export</b>. A JSON text appears: rules and digests, without ids and without webhooks. Copy it.</li>
+</ol>
+<pre>{ "app": "threadbell", "kind": "jira-rules", "version": 1, "exportedAt": "2026-11-21T10:00:00Z",
+  "note": "No webhook URL is included. Paste one when importing, or edit each rule afterwards.",
+  "rules": [ { "name": "Critical bugs", "events": ["created", "transitioned"], "priorities": ["Highest"], "quietOn": true, … } ],
+  "digests": [ … ] }</pre>
+
+<h2>Import</h2>
+<ol>
+<li>On the target site, click <b>Import</b> and paste the JSON.</li>
+<li>Optional: paste <b>one</b> webhook. Every imported rule and digest gets it (handy when everything goes to one space). Leave it empty otherwise.</li>
+<li>Click <b>Import</b>. Each JQL is checked against the target site; a rule whose JQL does not parse is listed as skipped with the reason.</li>
+<li>Items imported without a webhook arrive <b>switched off</b> and show "No webhook yet: edit and paste one". Edit each one, paste its webhook, send a test, switch it on.</li>
+</ol>
+<p class="note">Statuses, issue types and priorities are plain names in the file. If the target site calls a status "In Review" instead of "Review", edit the rule after import. Projects are keys (OPS, HELP): a project that does not exist on the target site simply never matches.</p>
+
+<h2>Duplicate a rule on the same site</h2>
+<p>Same space, slightly different filters? Click <b>Duplicate</b> next to a rule or a digest. The copy opens with "(copy)" in its name and <b>keeps the webhook</b> (it is copied server-side, you never see it). Change what differs, save. The change history records "duplicated by …".</p>
+
+<h2>What the change history keeps</h2>
+<p>Every create, edit, duplicate, switch, delete and import is a line in the <b>Delivery log</b> tab ("Settings change · imported by Ana"), kept 30 days with the messages. Useful when a rule "disappeared" on Friday.</p>
+
+<h2>Related</h2>
+<ul>
+<li><a href="index.html">Threadbell documentation</a></li>
+<li><a href="jira-notification-noise-insights.html">Measure Jira notification noise in Google Chat</a></li>
+</ul>
+<footer class="muted">Threadbell is made by Quietbell. Jira and Atlassian are trademarks of Atlassian. Google Chat is a trademark of Google LLC. This site is not affiliated with or endorsed by Atlassian or Google.</footer></main>

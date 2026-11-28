@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png">
+<title>Google Chat webhook rate limit and Jira bursts</title>
+<meta name="description" content="Google Chat accepts about one webhook message per second per space (HTTP 429 beyond). What happens when Jira sends 60 updates at once, why Automation rules fail, and how a queue with retries keeps every message.">
+<link rel="canonical" href="https://quietbell.github.io/google-chat-webhook-rate-limit-jira.html">
+<main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="index.html">Documentation</a><a href="guides.html">Guides</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Google Chat webhook rate limit (429) and Jira bursts: what really happens</h1>
+<p class="muted">Updated 28 November 2026 · 5 min read</p>
+<p>A Google Chat incoming webhook accepts roughly <b>one message per second per space</b>. Above that, Google answers <code>HTTP 429 RESOURCE_EXHAUSTED</code> and the message is not posted. Jira does not care: a release, a bulk edit or an import can change 60 issues in ten seconds. This article shows what breaks, what we measured, and what a robust setup does.</p>
+
+<h2>What breaks with a plain Automation webhook</h2>
+<p>A Jira Automation rule with <b>Send web request</b> posts once and moves on. On a 429 the action is marked as failed in the rule's audit log, the message is lost, and if the rule has later actions (a comment, a transition) they may not run. Under a burst of 25 issues we saw about 1 in 25 requests refused this way. Automation does not retry web requests.</p>
+
+<h2>What a queue does instead</h2>
+<ol>
+<li>Every message goes into a <b>queue keyed by space</b>, delivered one at a time per space.</li>
+<li>A 429 or a 5xx is <b>retried</b> with growing waits (2, 4, 8… seconds, up to five tries).</li>
+<li>Nothing is lost between Jira and the queue: a storage hiccup retries too, and a failure is written to a log you can read.</li>
+</ol>
+<p>This is how Threadbell delivers. The Jira Automation action <b>Send Google Chat message</b> tries once and, on a 429, hands the message to the same queue, so the Automation rule never fails because of Google's limit.</p>
+
+<h2>What we measured (November 2026, test site)</h2>
+<table>
+<tr><th>Burst</th><th>Messages to one space</th><th>Lost</th><th>Last delivery</th></tr>
+<tr><td>25 issues in 7 s</td><td>≈ 120</td><td>0 (after the Automation fix)</td><td>≈ 3 min</td></tr>
+<tr><td>60 issues in 10 s</td><td>≈ 180</td><td>0</td><td>10 to 30 min</td></tr>
+<tr><td>60 issues in 10 s + 60 personal alerts</td><td>≈ 240</td><td>0</td><td>10 to 30 min</td></tr>
+<tr><td>40 issues in 6 s</td><td>≈ 120</td><td>0</td><td>18 min</td></tr>
+</table>
+<p>Two things worth knowing. First, <b>Jira Automation itself lags</b> under a burst: a rule that comments on created issues took up to 11 minutes to comment the last one. Second, Atlassian Forge spreads queued work over time when a site is very busy, so under an extreme burst towards a single space the last messages can arrive <b>20 to 30 minutes later</b>. Nothing is lost; it is late. For a space that must stay live, keep the burst out of it: a release rule that posts <b>one</b> "version released" message is better than 60 "status changed" cards.</p>
+
+<h2>Reduce the burst before it reaches Chat</h2>
+<ul>
+<li><b>Group updates</b> on the same issue within 2 to 15 minutes (one message with the list of changes).</li>
+<li><b>Skip Jira Automation</b> changes in rules that watch human work.</li>
+<li>Use <b>sprint and version events</b> for releases instead of per-issue transitions.</li>
+<li>Use a <a href="jira-daily-digest-google-chat.html">daily digest</a> for anything that does not need to be live.</li>
+</ul>
+
+<h2>How to see it on your site</h2>
+<p>Threadbell's <b>Delivery log</b> shows each message with its HTTP status and the retry reason, and the <b>Insights</b> tab shows the busiest hours and the noisiest issues of the last 30 days, which is usually where the bursts come from.</p>
+
+<h2>Related</h2>
+<ul>
+<li><a href="google-chat-for-jira-not-working.html">Jira notifications not arriving in Google Chat? A checklist</a></li>
+<li><a href="jira-automation-google-chat-card.html">Jira Automation to Google Chat: a card template that works</a></li>
+</ul>
+<footer class="muted">Threadbell is made by Quietbell. Jira and Atlassian are trademarks of Atlassian. Google Chat is a trademark of Google LLC. This site is not affiliated with or endorsed by Atlassian or Google.</footer></main>

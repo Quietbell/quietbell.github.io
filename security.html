@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png"><title>Threadbell security and data: what is stored, what is sent, what never leaves Jira</title><meta name="description" content="How Threadbell for Jira and Confluence handles data: Atlassian Forge hosting, encrypted webhooks, no servers of our own, 30-day log, restricted content never sent."><main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="index.html">Documentation</a><a href="guides.html">Guides</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Security and data</h1>
+<p class="muted">Last updated: 28 November 2026 · Applies to Threadbell for Jira (Google Chat and Zoom Team Chat editions) and Threadbell for Confluence</p>
+<p>The short version: Threadbell runs entirely inside Atlassian's cloud (Forge). We operate no server, no database and no third-party service of our own. Your data goes to exactly one place outside Atlassian: the Google Chat webhook (or Zoom Incoming Webhook) you pasted.</p>
+
+<h2>Where the app runs</h2>
+<ul>
+<li><b>Atlassian Forge.</b> Code, storage and queues run on Atlassian infrastructure, in the same trust boundary as your Jira or Confluence site. Atlassian hosts, isolates and backs up this environment.</li>
+<li><b>No Quietbell servers.</b> There is no backend of ours to breach, no API key of yours to leak to us, and nothing to migrate if we disappear: uninstalling the app erases its data under Atlassian's Forge retention rules.</li>
+<li><b>One outbound destination.</b> The app's manifest allows network calls to <code>chat.googleapis.com</code> only (the Zoom Team Chat edition: <code>integrations.zoom.us</code> only, the address of Zoom's Incoming Webhook). Atlassian enforces this allow-list at the platform level; the app cannot call anything else even if it wanted to.</li>
+<li><b>No analytics, no tracking, no telemetry.</b> Not in the app, not on this site.</li>
+</ul>
+
+<h2>What is stored, and for how long</h2>
+<table>
+<tr><th>Data</th><th>Where</th><th>Kept</th></tr>
+<tr><td>Rules, digests and Automation destinations (name, events, filters, schedule, message options)</td><td>Forge storage, per site</td><td>Until you delete them or uninstall</td></tr>
+<tr><td>Google Chat webhook URLs (Zoom edition: endpoint URL and verification token)</td><td>Forge <b>encrypted secret</b> storage; never shown again in the UI, never written to logs</td><td>Deleted with the rule, digest or destination</td></tr>
+<tr><td>Personal alerts: Atlassian account ID, chosen space, chosen alert types, last delivery result</td><td>Forge storage</td><td>Until the person turns them off; closed Atlassian accounts are erased daily</td></tr>
+<tr><td>Google ID of people who opted in to @mentions (a number, not an e-mail)</td><td>Forge storage</td><td>Until the person removes it</td></tr>
+<tr><td>Delivery log and settings history: time, rule, issue key or page title, event type, result, error reason, who changed a setting</td><td>Forge storage</td><td>Up to 500 entries, 30 days</td></tr>
+<tr><td>Short-lived markers that stop a duplicate event from being sent twice</td><td>Forge storage</td><td>1 hour</td></tr>
+<tr><td>Buffers for grouped updates, quiet hours and "pause all": issue key or page title, comment IDs, names of changed fields</td><td>Forge storage</td><td>2 hours (grouping), 36 hours (quiet hours, pause)</td></tr>
+</table>
+<p>The app never stores issue descriptions, comment text, page bodies, user names or e-mail addresses. It reads them when an event happens, builds the message, sends it, and keeps nothing of the content.</p>
+
+<h2>What never leaves Jira or Confluence</h2>
+<ul>
+<li><b>Issues with a security level.</b> Rules, digests, quiet-hours summaries and the Automation action skip them, unless an admin ticks "Also send issues that have a security level" on that rule, digest or destination.</li>
+<li>Comments restricted to a role or a group, and Jira Service Management internal notes.</li>
+<li>Confluence pages with view restrictions, including pages under a restricted parent page or folder.</li>
+<li>Personal alerts about issues the person is not allowed to see (checked at send time).</li>
+<li>Text typed by people is escaped: nobody can trigger a Google Chat <code>@all</code>, or turn a ticket title into a disguised link, by writing it in an issue, a page or a comment (customers of a service portal included). Only Threadbell's own "open the issue" links are clickable.</li>
+</ul>
+
+<h2>Permissions the app asks for</h2>
+<p>Threadbell for Jira: read issues and projects, read users (to show who did what), read Jira Service Management requests (request type and SLA clocks), app storage, and the personal-data reporting scope Atlassian requires from apps that keep account IDs. Threadbell for Confluence: read content, spaces and users, search, app storage. Neither app asks to write anything in Jira or Confluence.</p>
+
+<h2>Who can change what</h2>
+<ul>
+<li>Jira or Confluence <b>site admins</b> manage everything: rules, digests, Automation destinations, "pause all".</li>
+<li><b>Project admins</b> (Jira) and <b>space admins</b> (Confluence) manage only the rules of their own project or space, from the project or space settings. Their delivery log and insights show only their own messages. We check this with real test accounts before each release.</li>
+<li>Every person manages their own personal alerts and Google ID.</li>
+<li>Every change (created, edited, duplicated, switched on or off, deleted, paused, resumed) is written to the settings history with the name of the person who made it.</li>
+</ul>
+
+<h2>Reliability</h2>
+<ul>
+<li>Messages go through a queue, one at a time per Google Chat space, with automatic retries and growing, spread-out waits when Google throttles (its limit is one message per second per space).</li>
+<li>A bulk change (an import, a bulk edit) becomes one summary message per rule instead of hundreds of cards.</li>
+<li>A space that has been unreachable for a day gets one warning in another space of the same team, so somebody notices.</li>
+<li>Each version passes unit tests, an end-to-end run on a real Jira and Confluence site, and a check that a confidential issue is never sent.</li>
+<li>Every delivery and every failure is in the delivery log with Google's reason. A failing rule is flagged at the top of the settings page.</li>
+<li>"Pause all" holds updates during an incident and sends one summary per rule afterwards; nothing is silently dropped.</li>
+</ul>
+
+<h2>Sub-processors</h2>
+<p>Atlassian (hosting, storage, queues, billing), Google (Google Chat webhooks you configure; Google Workspace for our support mailbox). No other party.</p>
+
+<h2>Reporting a security issue</h2>
+<p>Write to <a href="mailto:support@quietbell.app">support@quietbell.app</a> with "security" in the subject. We acknowledge within one business day and keep you informed until the fix ships. Threadbell is also part of Atlassian's Marketplace security programs, which monitor apps and track reported vulnerabilities.</p>
+
+<p class="muted">Related: <a href="privacy.html">privacy policy</a> · <a href="terms.html">terms</a>.</p>
+</main>

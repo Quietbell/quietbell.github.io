@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png">
+<title>Pause Jira notifications in Google Chat during an incident</title>
+<meta name="description" content="Stop every Jira notification in Google Chat for an hour, a day or until you say so, without losing anything: how to pause, what gets held, and the one summary you get when you resume.">
+<link rel="canonical" href="https://quietbell.github.io/pause-jira-notifications-google-chat.html">
+<main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="index.html">Documentation</a><a href="guides.html">Guides</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Pause all Jira notifications in Google Chat during an incident (and get one summary after)</h1>
+<p class="muted">Updated 28 November 2026 · 3 min read</p>
+<p>During an outage, a bulk clean-up of the backlog or a company holiday, the last thing a space needs is 200 cards from Jira. Muting the space in Google Chat hides everything, including the message that says the incident is over. Switching off ten rules one by one and remembering to switch them back on is worse. You want a <b>pause</b>: one click, a clear end, and a summary of what happened meanwhile.</p>
+
+<h2>What a good pause does</h2>
+<ul>
+<li>Stops <b>everything</b> at once: live rules, digests, sprint and release announcements, personal alerts, Automation messages.</li>
+<li>Has an <b>end</b>: 1 hour, 4 hours, tomorrow at 8:00, or when you say so. Nobody has to remember.</li>
+<li><b>Holds</b> the live updates instead of dropping them, and sends <b>one summary per space</b> when it ends: "Critical bugs: 12 issues changed while notifications were paused", with the number of updates per issue and a link.</li>
+<li>Is <b>visible</b>: a banner on the settings page says who paused and until when, and the change history keeps "paused until … by Ana" and "resumed by Bob".</li>
+</ul>
+
+<h2>Pausing in Threadbell</h2>
+<ol>
+<li>Open <b>Settings → Apps → Google Chat notifications</b> (Jira admin).</li>
+<li>Next to <i>Incident or holiday? Pause all notifications</i>, click <b>1 hour</b>, <b>4 hours</b>, <b>Until tomorrow 8:00</b> (in your time zone) or <b>Until I resume</b>.</li>
+<li>To end it early, click <b>Resume now</b> in the banner.</li>
+</ol>
+<p>While paused: issue updates matching a rule are held (up to 36 hours), digests are skipped, sprint and release messages are skipped, personal alerts are skipped, and a Jira Automation rule that uses the "Send Google Chat message" action completes normally but nothing is posted (the delivery log shows "Paused by a Jira admin: nothing sent"). When the pause ends, each rule with held updates gets one summary message, in the rule's language.</p>
+
+<h2>Pause, quiet hours or grouping?</h2>
+<table>
+<tr><th>Situation</th><th>Use</th></tr>
+<tr><td>Every night and weekend</td><td><a href="jira-google-chat-quiet-hours.html">Quiet hours</a> on the rule, with a morning summary</td></tr>
+<tr><td>Releases that move 30 issues in two minutes</td><td><b>Group updates</b> on the rule (2 to 15 minutes)</td></tr>
+<tr><td>An incident, a migration, a public holiday</td><td><b>Pause all</b>, with an end</td></tr>
+<tr><td>One space is pure noise</td><td>Switch that rule off, or narrow its filters</td></tr>
+</table>
+
+<h2>Doing it with Jira Automation instead</h2>
+<p>Automation has no global pause. You can disable each rule by hand, or add a condition on a "maintenance" project property to every rule and flip the property. Both work; neither gives you the summary of what you missed.</p>
+
+<h2>Related</h2>
+<ul>
+<li><a href="jira-google-chat-quiet-hours.html">Quiet hours for Jira notifications in Google Chat</a></li>
+<li><a href="jira-daily-digest-google-chat.html">A daily Jira digest in Google Chat</a></li>
+</ul>
+<footer class="muted">Threadbell is made by Quietbell. Jira and Atlassian are trademarks of Atlassian. Google Chat is a trademark of Google LLC. This site is not affiliated with or endorsed by Atlassian or Google.</footer></main>

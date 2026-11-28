@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png">
+<title>Jira Automation to Google Chat: 5 recipes</title>
+<meta name="description" content="Five Jira Automation rules that post to Google Chat with Threadbell's action: SLA breach, blocked for 3 days, stale high-priority issue, release done, customer reply waiting. Exact triggers, conditions, smart values.">
+<link rel="canonical" href="https://quietbell.github.io/jira-automation-google-chat-recipes.html">
+<main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="index.html">Documentation</a><a href="guides.html">Guides</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Jira Automation → Google Chat: five rules worth copying</h1>
+<p class="muted">Updated 28 November 2026 · 6 min read</p>
+<p>Threadbell's rules react to events (created, status changed, comment…). Jira Automation reacts to <b>time and conditions</b>: "blocked for three days", "SLA breached", "nobody answered the customer". Threadbell adds an Automation action, <b>Send Google Chat message</b>, so those rules can post to a space too, in the issue's thread. Here are the five we see most.</p>
+
+<h2>Before you start</h2>
+<ol>
+<li>A Jira admin adds a <b>destination</b>: Settings → Apps → Google Chat notifications → <b>Automation</b> tab → Add destination (a name such as "Delivery team" and the space's webhook). People who build Automation rules see the names only, never the webhook URLs.</li>
+<li>In <b>Project settings → Automation</b> (or global Automation), create the rule and add the action <b>Send Google Chat message</b>. Pick the destination and write the message. Smart values work: <code>{{issue.key}}</code>, <code>{{issue.summary}}</code>, <code>{{issue.assignee.displayName}}</code>, <code>{{issue.url}}</code>.</li>
+</ol>
+<p class="note">The message goes into the issue's thread in that space, so a reminder lands under the card the team already saw. Each message is listed in the Delivery log, and during a "Pause all" Automation messages are skipped (the log shows "Paused").</p>
+
+<h2>1. Blocked for three days</h2>
+<table>
+<tr><th>Trigger</th><td>Scheduled, every day at 09:00, JQL: <code>status = Blocked AND status CHANGED TO Blocked BEFORE -3d AND resolution IS EMPTY</code>. Tick "Only include issues that have changed since the last time this rule executed" <b>off</b>.</td></tr>
+<tr><th>Condition</th><td>None needed (the JQL does it). Optional: <code>{{issue.assignee}}</code> is not empty.</td></tr>
+<tr><th>Action</th><td>Send Google Chat message → destination "Delivery team". Message:<br><code>⛔ {{issue.key}} has been blocked for 3 days or more: {{issue.summary}} ({{issue.assignee.displayName|unassigned}}). Anyone able to unblock it?</code></td></tr>
+<tr><th>Why</th><td>Threadbell posts the moment an issue becomes Blocked; Automation posts when it <i>stays</i> blocked. Both together: the first message creates the thread, the reminder lands under it.</td></tr>
+</table>
+
+<h2>2. SLA breached (Jira Service Management)</h2>
+<table>
+<tr><th>Trigger</th><td>SLA threshold breached → "Time to first response", "has breached".</td></tr>
+<tr><th>Condition</th><td>Issue fields condition: Request Type is not "Emergency" (those already page someone).</td></tr>
+<tr><th>Action</th><td>Send Google Chat message → destination "Support queue". Message:<br><code>🔴 SLA breached on {{issue.key}} ({{issue.Request Type.requestType.name}}): {{issue.summary}}. Reporter: {{issue.reporter.displayName}}. Take it: {{issue.url}}</code></td></tr>
+<tr><th>Why</th><td>Threadbell's rules already show the SLA clocks on each card and can send a "SLA at risk" digest. The breach itself deserves one loud line.</td></tr>
+</table>
+
+<h2>3. High priority and nobody touched it</h2>
+<table>
+<tr><th>Trigger</th><td>Scheduled, every 2 hours on weekdays, JQL: <code>priority in (Highest, High) AND resolution IS EMPTY AND updated <= -8h AND status != Done</code>.</td></tr>
+<tr><th>Condition</th><td>Optional: Advanced compare <code>{{now.hour}}</code> between 8 and 19, to stay silent at night (or let the Threadbell rule's quiet hours do it).</td></tr>
+<tr><th>Action</th><td>Send Google Chat message → destination "Critical bugs". Message:<br><code>⏰ {{issue.key}} ({{issue.priority.name}}) has had no update for 8 hours: {{issue.summary}}. Owner: {{issue.assignee.displayName|unassigned}}.</code></td></tr>
+<tr><th>Why</th><td>Silence is the failure mode of a Highest-priority ticket. Threadbell cannot know "nothing happened"; Automation can.</td></tr>
+</table>
+
+<h2>4. Version released</h2>
+<table>
+<tr><th>Trigger</th><td>Version released.</td></tr>
+<tr><th>Branch</th><td>None. For a list of fixed issues, add a Lookup issues step first: JQL <code>fixVersion = "{{version.name}}" AND project = {{version.project.key}}</code>.</td></tr>
+<tr><th>Action</th><td>Send Google Chat message → destination "Sprints and releases". Message:<br><code>🚀 {{version.project.key}} {{version.name}} is released ({{lookupIssues.size}} issues). {{#lookupIssues}}{{key}} {{summary}}; {{/}}</code></td></tr>
+<tr><th>Why</th><td>Threadbell posts the release as an event already; use this recipe when you want the issue list in the message. Keep it under 20 issues: Google Chat truncates long texts.</td></tr>
+</table>
+
+<h2>5. The customer answered and we did not</h2>
+<table>
+<tr><th>Trigger</th><td>Scheduled, every hour, JQL (JSM): <code>status = "Waiting for support" AND status CHANGED TO "Waiting for support" BEFORE -4h AND resolution IS EMPTY</code>.</td></tr>
+<tr><th>Condition</th><td>Issue fields condition: Assignee is not empty (unassigned ones go to recipe 3 or to a triage rule).</td></tr>
+<tr><th>Action</th><td>Send Google Chat message → destination "Support queue". Message:<br><code>💬 {{issue.reporter.displayName}} has been waiting on {{issue.key}} for 4 hours or more: {{issue.summary}}. Assigned to {{issue.assignee.displayName}}.</code></td></tr>
+<tr><th>Why</th><td>Threadbell never relays internal notes or customer comments themselves (privacy); this one line says "answer", nothing more.</td></tr>
+</table>
+
+<h2>Three things to know</h2>
+<ul>
+<li><b>Loops.</b> A Threadbell rule with "Ignore Jira Automation" ticked skips the <i>events</i> Automation causes (a transition made by a rule). It never skips this action: an Automation message is always sent.</li>
+<li><b>Rate.</b> Google Chat accepts about one message per second per space. A scheduled rule that finds 80 issues will post 80 lines; Threadbell queues and retries them one by one, but 80 lines are still noise. Prefer a Lookup issues step and <b>one</b> message with a list (recipe 4), or narrow the JQL.</li>
+<li><b>Threads.</b> The message goes into the issue's thread in that space: the first message about an issue starts it, later ones land under it.</li>
+</ul>
+
+<h2>Related</h2>
+<ul>
+<li><a href="index.html">Threadbell documentation</a></li>
+<li><a href="jira-google-chat-quiet-hours.html">Quiet hours for Jira notifications in Google Chat</a></li>
+<li><a href="google-chat-webhook-rate-limit-jira.html">Google Chat webhook rate limit and Jira bursts</a></li>
+</ul>
+<footer class="muted">Threadbell is made by Quietbell. Jira and Atlassian are trademarks of Atlassian. Google Chat is a trademark of Google LLC. This site is not affiliated with or endorsed by Atlassian or Google.</footer></main>

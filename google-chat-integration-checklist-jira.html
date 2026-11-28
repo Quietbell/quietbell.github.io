@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png">
+<title>Jira to Google Chat: 8 questions to ask before you pick an app</title>
+<meta name="description" content="A checklist for choosing a Jira to Google Chat integration: setup time, filters, noise control, confidential issues, Service Management, hosting and data. Test each answer in ten minutes.">
+<link rel="canonical" href="https://quietbell.github.io/google-chat-integration-checklist-jira.html">
+<main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="index.html">Documentation</a><a href="guides.html">Guides</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Jira to Google Chat: 8 questions to ask before you pick an app</h1>
+<p class="muted">Updated 28 November 2026 · 4 min read</p>
+<p>Several Marketplace apps send Jira updates to Google Chat. They differ less in what they send than in what they spare you. Use these questions on any of them, ours included. Each can be tested in ten minutes on a free trial.</p>
+
+<table>
+<tr><th>#</th><th>Question</th><th>How to test it</th></tr>
+<tr><td>1</td><td><b>How long from install to the first message?</b></td><td>Time yourself. A webhook paste and a test message should take minutes, not an admin ticket.</td></tr>
+<tr><td>2</td><td><b>Can you filter by project, issue type, priority and status change?</b></td><td>Try "only Highest bugs moving to Done". If the answer is "all projects or nothing", the space will drown.</td></tr>
+<tr><td>3</td><td><b>What happens during a bulk change?</b></td><td>Move 50 issues at once on a test project. You want one summary, not fifty cards (and not a rate-limit error from Google Chat).</td></tr>
+<tr><td>4</td><td><b>Are confidential issues kept out?</b></td><td>Create an issue with a security level and a restricted comment. Neither should appear unless an admin chose so.</td></tr>
+<tr><td>5</td><td><b>Can it keep quiet at night and during an incident?</b></td><td>Look for quiet hours, a pause switch and a morning summary instead of dropped events.</td></tr>
+<tr><td>6</td><td><b>Does it cover Jira Service Management?</b></td><td>Check for request type, customer comments versus internal notes, and SLA clocks on the message.</td></tr>
+<tr><td>7</td><td><b>Where does your data go?</b></td><td>Read the manifest or the security page: does the app call servers other than Google Chat? Is the webhook stored encrypted?</td></tr>
+<tr><td>8</td><td><b>Who can change what?</b></td><td>As a project admin, can you edit only your project's rules? Is every change logged with a name?</td></tr>
+</table>
+
+<h2>Where Threadbell stands</h2>
+<p>We built Threadbell to answer these eight. It runs on Atlassian Forge with a single outbound address (<code>chat.googleapis.com</code>), groups bulk changes into one summary, skips issues with a security level by default, and has quiet hours, a pause switch, digests and SLA alerts. The <a href="security.html">security page</a> lists what is stored and for how long. Where it falls short for you, tell us: <a href="mailto:support@quietbell.app">support@quietbell.app</a>.</p>
+<p class="muted">Related: <a href="google-chat-webhook-rate-limit-jira.html">Google Chat rate limits</a> · <a href="jira-google-chat-quiet-hours.html">quiet hours</a> · <a href="jira-sla-breach-alert-google-chat.html">SLA alerts</a>.</p>
+</main>

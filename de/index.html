@@ -1,0 +1,37 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../style.css"><link rel="icon" href="../logo-144.png">
+<title>Threadbell: Jira-Benachrichtigungen in Google Chat</title>
+<meta name="description" content="Jira-Updates in Google Chat: Regeln pro Space, ein Thread pro Vorgang, Ruhezeiten, tägliche Zusammenfassungen, persönliche Benachrichtigungen. Atlassian-Forge-App, kostenlos bis 10 Nutzer.">
+<link rel="canonical" href="https://quietbell.github.io/de/">
+<link rel="alternate" hreflang="en" href="https://quietbell.github.io/"><link rel="alternate" hreflang="fr" href="https://quietbell.github.io/fr/"><link rel="alternate" hreflang="de" href="https://quietbell.github.io/de/"><link rel="alternate" hreflang="es" href="https://quietbell.github.io/es/"><link rel="alternate" hreflang="x-default" href="https://quietbell.github.io/">
+<main><nav><img src="../logo-144.png" alt=""><b>Threadbell</b><a href="../index.html">English</a><a href="../guides.html">Guides (EN)</a><a href="../privacy.html">Datenschutz (EN)</a></nav>
+<h1>Threadbell: Jira-Updates in Google Chat, ohne das Rauschen</h1>
+<p>Threadbell schickt die Ereignisse Ihrer Jira-Vorgänge in die Google-Chat-Spaces Ihrer Wahl. Sie legen fest, welche Ereignisse welcher Vorgänge in welchen Space gehen. Jeder Vorgang hat seinen Thread, die Nacht bleibt ruhig, und jede Person kann eigene Benachrichtigungen bekommen.</p>
+<p><a class="cta" href="https://marketplace.atlassian.com/apps/1458900419">Threadbell im Atlassian Marketplace installieren</a> <span class="muted">Kostenlos bis 10 Nutzer. Nachrichten auf Deutsch, Englisch, Französisch, Spanisch und Portugiesisch.</span></p>
+
+<h2>Die erste Regel in zwei Minuten</h2>
+<ol>
+<li>In Google Chat (Browser) den Space öffnen, auf den Pfeil neben dem Namen klicken, dann <b>Apps &amp; Integrationen → Webhooks hinzufügen</b>. Benennen, speichern, dann <b>Mehr → Link kopieren</b>. Eingehende Webhooks brauchen ein Google-Workspace-Konto (Business oder Enterprise).</li>
+<li>In Jira: <b>Einstellungen (Zahnrad) → Apps → Google Chat notifications</b> (Jira-Admins) oder <b>Projekteinstellungen → Google Chat</b> (Projekt-Admins).</li>
+<li><b>Add rule</b>: eine Vorlage wählen (Kritische Bugs, Support-Warteschlange, Sprints und Releases …), den Webhook-Link einfügen.</li>
+<li><b>Send a test message</b>: eine Beispielkarte erscheint im Space. Ereignisse und Filter anpassen, speichern.</li>
+</ol>
+
+<h2>Was Threadbell kann</h2>
+<table>
+<tr><th>Bedarf</th><th>Antwort</th></tr>
+<tr><td>Zu viele Nachrichten</td><td>Filter nach Projekt, Typ, Priorität, Von-/Nach-Status, JQL; Bündelung schneller Änderungen; Option „Jira Automation ignorieren“.</td></tr>
+<tr><td>Ein Vorgang, ein Gespräch</td><td>Ein Thread pro Vorgang: Kommentare und Statuswechsel landen unter der ersten Nachricht.</td></tr>
+<tr><td>Nachts und am Wochenende</td><td>Ruhezeiten pro Space in seiner Zeitzone, morgens eine Zusammenfassung „während Ihrer Abwesenheit“.</td></tr>
+<tr><td>Störung, Urlaub</td><td>Alle Benachrichtigungen pausieren: 1 h, 4 h, bis morgen 8:00 oder bis zum Fortsetzen, danach eine Zusammenfassung pro Space.</td></tr>
+<tr><td>Der Morgenüberblick</td><td>Tägliche Zusammenfassungen pro Space, gruppiert nach Status, Bearbeiter oder Priorität.</td></tr>
+<tr><td>Was mich betrifft</td><td>Persönliche Benachrichtigungen im eigenen Space: zugewiesen, erwähnt, Kommentare, Status, beobachtete Vorgänge. Option: @Erwähnung des Bearbeiters in Team-Nachrichten.</td></tr>
+<tr><td>Support (JSM)</td><td>Anfragetyp und SLA-Uhren auf der Karte, rot bei Überschreitung; Zusammenfassung „SLA in Gefahr“. Interne Notizen verlassen Jira nie.</td></tr>
+<tr><td>Überblick behalten</td><td>Zustellprotokoll in klaren Worten, Insights-Tab (Volumen, laute Regeln, laute Vorgänge, Stoßzeiten), Änderungsverlauf.</td></tr>
+</table>
+
+<h2>Sicherheit und Daten</h2>
+<p>Threadbell läuft auf Atlassian Forge, in der Infrastruktur von Atlassian: keine Quietbell-Server. Die App spricht nur mit <code>chat.googleapis.com</code>, speichert Ihre Regeln und Webhooks (verschlüsselte Geheimnisse) und ein Zustellprotokoll von 30 Tagen. Vorgangs- oder Kommentarinhalte werden nicht gespeichert. Details in der <a href="../privacy.html">Datenschutzerklärung</a> (Englisch).</p>
+
+<h2>Support</h2>
+<p>Schreiben Sie an <a href="mailto:support@quietbell.app">support@quietbell.app</a>, auf Deutsch oder Englisch. Antwort innerhalb von zwei Werktagen.</p>
+<footer class="muted">Threadbell wird von Quietbell entwickelt. Jira und Atlassian sind Marken von Atlassian. Google Chat ist eine Marke von Google LLC. Diese Website ist weder mit Atlassian noch mit Google verbunden oder von ihnen unterstützt.</footer></main>

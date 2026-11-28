@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png">
+<title>JQL builder for Jira digests in Google Chat</title>
+<meta name="description" content="Tick what you want in your daily Jira digest (open bugs, overdue, unassigned, stuck for a week) and copy the JQL. Runs in your browser, nothing is sent anywhere.">
+<link rel="canonical" href="https://quietbell.github.io/jira-jql-builder-for-google-chat-digests.html">
+<main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="index.html">Documentation</a><a href="guides.html">Guides</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>JQL builder for Jira digests in Google Chat</h1>
+<p class="muted">Updated 28 November 2026 · 2 min read</p>
+<p>A good digest starts with a good query. Tick what you want, copy the JQL, and test it in Jira's issue search before you schedule it. This page runs in your browser: nothing you type is sent anywhere.</p>
+
+<form id="f" onsubmit="return false" style="display:grid;gap:.6rem;max-width:34rem">
+<label>Project key (optional) <input id="project" placeholder="OPS" maxlength="10" style="text-transform:uppercase"></label>
+<label>Issue type
+<select id="type"><option value="">Any</option><option>Bug</option><option>Task</option><option>Story</option><option>Epic</option></select></label>
+<label>Priority
+<select id="prio"><option value="">Any</option><option value='priority in (Highest, High)'>Highest and High</option><option value='priority = Highest'>Highest only</option></select></label>
+<label>What to list
+<select id="what">
+<option value='statusCategory != Done'>Everything still open</option>
+<option value='duedate >= startOfDay() AND duedate &lt;= endOfDay("+1d") AND statusCategory != Done'>Due today or tomorrow</option>
+<option value='duedate &lt; startOfDay() AND statusCategory != Done'>Overdue</option>
+<option value='assignee is EMPTY AND statusCategory != Done'>Unassigned</option>
+<option value='statusCategory = "In Progress" AND updated &lt;= -7d'>In progress, untouched for 7 days</option>
+<option value='created >= -1d'>Created in the last day</option>
+<option value='statusCategory = Done AND resolved >= -7d'>Resolved in the last week</option>
+</select></label>
+<label>Sort by
+<select id="sort"><option value="priority DESC, updated DESC">Priority, then latest update</option><option value="duedate ASC">Due date</option><option value="updated ASC">Longest untouched first</option><option value="created DESC">Newest first</option></select></label>
+</form>
+
+<h2>Your JQL</h2>
+<p><code id="out" style="display:block;padding:.6rem;overflow-wrap:anywhere"></code></p>
+<p><button id="copy" type="button">Copy the JQL</button> <span id="done" class="muted"></span></p>
+<noscript><p class="note">This builder needs JavaScript. The six ready-made queries are in <a href="jira-daily-digest-google-chat.html">the daily digest guide</a>.</p></noscript>
+
+<h2>Then</h2>
+<ol>
+<li>Paste it in Jira's issue search (switch to <b>JQL</b>) and check that the list is short enough to read: under 25 issues is a digest, 400 issues is noise.</li>
+<li>In Threadbell: <b>Google Chat → Digests → New digest</b>, paste the JQL, pick the days and the hour, paste the webhook of your space, press <b>Send now</b>.</li>
+<li>Prefer Jira Automation? The <a href="jira-daily-digest-google-chat.html">daily digest guide</a> shows both ways.</li>
+</ol>
+<p class="note">The search of a digest runs as the app, not as you: write names instead of <code>currentUser()</code>.</p>
+<p class="muted">Related: <a href="jira-daily-digest-google-chat.html">daily digest</a> · <a href="jira-sla-breach-alert-google-chat.html">SLA alerts</a> · <a href="jira-google-chat-quiet-hours.html">quiet hours</a>.</p>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function build() {
+    var parts = [];
+    var p = $('project').value.replace(/[^A-Za-z0-9_]/g, '').toUpperCase();
+    if (p) parts.push('project = ' + p);
+    if ($('type').value) parts.push('issuetype = ' + $('type').value);
+    if ($('prio').value) parts.push($('prio').value);
+    parts.push($('what').value);
+    var jql = parts.join(' AND ') + ' ORDER BY ' + $('sort').value;
+    $('out').textContent = jql;
+    return jql;
+  }
+  ['project', 'type', 'prio', 'what', 'sort'].forEach(function (id) { $(id).addEventListener('input', build); });
+  $('copy').addEventListener('click', function () {
+    var jql = build();
+    function ok() { $('done').textContent = 'Copied.'; }
+    function sel() { var r = document.createRange(); r.selectNodeContents($('out')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); $('done').textContent = 'Selected: press Ctrl+C or Cmd+C.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(jql).then(ok, sel); else sel();
+  });
+  build();
+})();
+</script>
+</main>

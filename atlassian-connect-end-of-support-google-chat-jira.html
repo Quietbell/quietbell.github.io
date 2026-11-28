@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png">
+<title>Atlassian Connect support ends on 31 January 2027: check your Jira to Google Chat app</title>
+<meta name="description" content="Atlassian stops supporting Connect apps on 31 January 2027. How to check whether the app that sends your Jira notifications to Google Chat is affected, and how to switch without losing messages.">
+<link rel="canonical" href="https://quietbell.github.io/atlassian-connect-end-of-support-google-chat-jira.html">
+<main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="index.html">Documentation</a><a href="guides.html">Guides</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Atlassian Connect support ends on 31 January 2027: check your Jira to Google Chat app</h1>
+<p class="muted">Updated 28 November 2026 · 4 min read</p>
+<p>Jira Cloud apps run on one of two platforms: Connect, the older one, or Forge, the newer one. Atlassian has announced that it stops supporting Connect on 31 January 2027. An app that is still on Connect after that date may stop working. This page shows how to check the app that sends your Jira notifications to Google Chat, and what to do before the date.</p>
+
+<h2>What Atlassian has announced</h2>
+<ul>
+<li>Connect reaches end of support on 31 January 2027. The first date was December 2026; Atlassian extended it. <a href="https://community.developer.atlassian.com/t/connect-end-of-support-extended-to-january-31-2027/102002">Announcement of the new date</a>.</li>
+<li>After that date, Atlassian says it will only fix critical security problems on Connect. Connect features can be removed with little notice, and some changes can make an app stop working without warning. <a href="https://www.atlassian.com/blog/developer/announcing-connect-end-of-support-timeline-and-next-steps">Timeline and next steps</a>.</li>
+<li>Until a vendor declares its move to Forge, Jira admins see a warning next to the app in the list of connected apps. <a href="https://developer.atlassian.com/platform/adopting-forge-from-connect/connect-to-forge-migration-module/">How vendors remove the warning</a>.</li>
+</ul>
+<p>"End of support" is not a switch-off date. Atlassian has not said, as far as we could find, that Connect apps will be removed on 1 February 2027. An app may keep working for a while. It may also stop one morning with nobody on the vendor side to fix it.</p>
+
+<h2>How to check your app</h2>
+<ol>
+<li><b>Look for the warning.</b> In Atlassian Administration, open the connected apps of your site and look at the line of your Google Chat app.</li>
+<li><b>Look at the version history.</b> On the Marketplace page of the app, open the version history and read the date of the latest cloud version. An app that has had no release for several years has not moved to Forge.</li>
+<li><b>Ask the vendor.</b> One question is enough: "Will this app run on Forge before 31 January 2027?" Keep the answer in writing.</li>
+</ol>
+
+<h2>The case of Google Chat for Jira Cloud</h2>
+<p>This is the most installed app for the job, so we looked it up. These are the facts shown by the Atlassian Marketplace on 24 November 2026.</p>
+<div class="scroll"><table>
+<tr><th>App</th><th>Publisher</th><th>Platform</th><th>Latest cloud version</th></tr>
+<tr><td><a href="https://marketplace.atlassian.com/apps/1218638/google-chat-for-jira-cloud?tab=versions">Google Chat for Jira Cloud</a></td><td>Google</td><td>Connect</td><td>1.1.0, released 11 November 2021</td></tr>
+</table></div>
+<p>We found no public statement from Google about a Forge version. Google may release one before the date; if it does, we will update this page. Until then, if this app carries your team's notifications, plan as if it could stop.</p>
+
+<h2>What to do before 31 January 2027</h2>
+<p>These steps work whatever app you move to.</p>
+<ol>
+<li>Write down what the current app sends: which projects, to which spaces, for which events.</li>
+<li>Ask the vendor about Forge (see above).</li>
+<li>Pick a replacement that is built on Forge and install it next to the current app. Two apps can run side by side.</li>
+<li>Rebuild one space first. Let both apps post for a week and compare.</li>
+<li>Move the other spaces, then uninstall the old app.</li>
+</ol>
+<p>Do not leave it for the last week of January. A notification that silently stops is found late, usually by the person who missed the ticket.</p>
+
+<h2>If you move to Threadbell</h2>
+<p>Threadbell is built on Forge. You create a webhook in each Google Chat space, then write rules in Jira: which project, which events, which filters. It has quiet hours, a pause, daily digests and a delivery log, and you can copy rules from one site to another.</p>
+<p>Know its limits before you switch. Threadbell goes one way, from Jira to Google Chat. It has no commands typed in Chat and it does not unfurl issue links pasted in a conversation. If your team relies on those today, check that the app you choose has them. The full list is on <a href="what-threadbell-does-not-do-yet.html">What Threadbell does not do yet</a>.</p>
+<p>Questions about a move: <a href="mailto:support@quietbell.app">support@quietbell.app</a>. We answer within two business days.</p>
+<p class="muted">Related: <a href="google-chat-jira-apps-compared.html">Jira to Google Chat apps compared</a> · <a href="google-chat-integration-checklist-jira.html">8 questions to ask before you pick an app</a> · <a href="copy-jira-google-chat-rules-between-sites.html">Copy rules between sites</a></p>
+<footer class="muted">Threadbell is made by Quietbell. Jira and Atlassian are trademarks of Atlassian. Google Chat is a trademark of Google LLC. This site is not affiliated with or endorsed by Atlassian or Google.</footer></main>
