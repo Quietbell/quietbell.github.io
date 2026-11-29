@@ -24,7 +24,10 @@
 <tr><td>Assigned</td><td>The assignee changes.</td></tr>
 <tr><td>Priority changed</td><td>The priority changes.</td></tr>
 <tr><td>Commented</td><td>A comment is added.</td></tr>
-<tr><td>Updated</td><td>Other fields change. Ranking and time tracking changes are ignored.</td></tr>
+<tr><td>Updated</td><td>Other fields change. The message names the fields, not their values. Ranking and time-tracking totals are ignored.</td></tr>
+<tr><td>Attachment added or removed</td><td>A file is attached or removed. The message gives the file name only; the file itself never leaves Jira.</td></tr>
+<tr><td>Work logged</td><td>Time is logged, or a work log entry is edited or deleted: the time spent and the work description. Work logs restricted to a role or a group are never sent.</td></tr>
+<tr><td>Issue linked or unlinked</td><td>A link to another issue is created or removed ("blocks", "relates to"…), on the issue the link starts from (for a symmetric type such as "relates to", Jira picks one of the two). Links to issues that have a security level are never sent.</td></tr>
 <tr><td>Deleted</td><td>An issue is deleted.</td></tr>
 <tr><td>Sprint started, Sprint completed</td><td>A sprint of a board in the rule's projects starts or ends (goal and dates on the card).</td></tr>
 <tr><td>Version released</td><td>A version is released in one of the rule's projects.</td></tr>
@@ -63,7 +66,7 @@
 <h2>Security levels and restricted content</h2>
 <ul>
 <li>Issues with a <b>security level</b> are never sent to a team space, a digest, a quiet-hours summary or an Automation destination, unless that rule, digest or destination has the box "Also send issues that have a security level" ticked.</li>
-<li>Comments restricted to a role or a group and Jira Service Management <b>internal notes</b> never leave Jira.</li>
+<li>Comments and work logs restricted to a role or a group, and Jira Service Management <b>internal notes</b>, never leave Jira. A link to an issue that has a security level is not announced either, and attachments are named, never sent.</li>
 <li>Personal alerts only reach people Jira lets open the issue.</li>
 <li>Text typed in issues cannot @mention a whole space or show a disguised link in Google Chat.</li>
 </ul>
