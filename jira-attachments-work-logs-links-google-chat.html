@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png">
+<title>Jira attachments, work logs and issue links in Google Chat</title>
+<meta name="description" content="Get a Google Chat message when a file is attached to a Jira issue, when time is logged, or when two issues are linked: what the message says, what never leaves Jira, and how to keep it quiet.">
+<link rel="canonical" href="https://quietbell.github.io/jira-attachments-work-logs-links-google-chat.html">
+<main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="index.html">Documentation</a><a href="guides.html">Guides</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Jira attachments, work logs and issue links in Google Chat</h1>
+<p class="muted">Updated 29 November 2026 · 3 min read</p>
+<p>Three things happen on a Jira issue that the usual "created, moved, commented" notifications do not cover: somebody attaches a file, somebody logs time, somebody links the issue to another one. Each is a signal for a different team. A support agent wants to know that the customer finally attached the log file. A project lead wants to see time being logged on the sprint. A release manager wants to know that a bug now blocks the release. Threadbell sends each as its own event, so you can turn it on for the spaces that care and leave it off elsewhere.</p>
+
+<h2>The three events</h2>
+<table>
+<tr><th>Event</th><th>Message in Google Chat</th><th>Switch it on</th></tr>
+<tr><td>Attachment added or removed</td><td>📎 Ana attached <b>logs-2026-11-29.zip</b>. The file name only: the file itself never leaves Jira, and the message links to the issue where people with access can open it.</td><td>Rule → events → "Attachment added or removed"</td></tr>
+<tr><td>Work logged</td><td>⏱️ Ana logged <b>2h 30m</b>, with the work description quoted under it, like a comment. Editing or deleting a work log entry is announced too.</td><td>Rule → events → "Work logged"</td></tr>
+<tr><td>Issue linked or unlinked</td><td>🔗 Ana linked it: <b>blocks</b> <b>REL-42</b> Release 2.4. The message appears in the thread of the issue the link starts from (the "blocks" side), not on both issues; for a symmetric type such as "relates to", Jira picks one of the two.</td><td>Rule → events → "Issue linked or unlinked"</td></tr>
+</table>
+<p>Like every other event, they follow the rule's filters (projects, issue types, priorities, JQL), they land in the issue's thread, and they are translated in the five message languages. Work logs and links are not personal alerts: they are team events, for team spaces.</p>
+
+<h2>What never leaves Jira</h2>
+<ul>
+<li>A <b>work log restricted to a role or a group</b> is for those people only. Threadbell does not send it, not even the time spent.</li>
+<li>A <b>link to an issue that has a security level</b> is not announced: the message would name that issue and its title in a space where not everybody may see it.</li>
+<li>Attachments are <b>named, never sent</b>. Nobody receives a file through Threadbell; the thread links to the issue.</li>
+</ul>
+<p>Rules that were saved before these events existed do not have them ticked. Edit the rule, tick what you need, save. The <a href="index.html">documentation</a> lists every event.</p>
+
+<h2>Keeping it quiet</h2>
+<p>Attachments and work logs can be chatty: a customer uploads five screenshots, a developer logs time three times a day. Two settings keep the space readable.</p>
+<ul>
+<li><b>Group rapid updates</b> (2 to 15 minutes): the five screenshots become one message, "📎 5 attachments (a.png, b.png, c.png…)", in the issue's thread. Work logs and links are counted the same way: "⏱️ 3 work logs", "🔗 1 link changed".</li>
+<li><b>Quiet hours</b>: time logged at 22:00 waits for the morning summary with everything else.</li>
+</ul>
+<p>A dedicated rule often works best: one rule for a support space with "Attachment added or removed" only, on the service project, so agents see files arriving without the rest of the noise; one rule for a delivery space with "Issue linked or unlinked" on the release project. Rules are cheap, and <b>Duplicate</b> copies one in a click.</p>
+
+<h2>With Jira Automation instead</h2>
+<p>Jira Automation has triggers for "Issue linked" and "Work logged", and you can point them at Threadbell's <a href="jira-automation-google-chat-card.html">"Send Google Chat message" action</a> to write your own text with smart values. Use it when you need a custom sentence or a condition Threadbell's filters do not express. For the plain "tell the space when it happens", a rule event is less to maintain.</p>
+
+<h2>Related</h2>
+<ul>
+<li><a href="jira-service-management-google-chat.html">Jira Service Management in Google Chat: request types and SLA clocks</a></li>
+<li><a href="jira-google-chat-quiet-hours.html">Quiet hours for Jira notifications in Google Chat</a></li>
+<li><a href="what-threadbell-does-not-do-yet.html">What Threadbell does not do yet</a></li>
+</ul>
+<footer class="muted">Threadbell is made by Quietbell. Jira and Atlassian are trademarks of Atlassian. Google Chat is a trademark of Google LLC. This site is not affiliated with or endorsed by Atlassian or Google.</footer></main>

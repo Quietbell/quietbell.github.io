@@ -27,7 +27,8 @@
 <h2>What never leaves Jira or Confluence</h2>
 <ul>
 <li><b>Issues with a security level.</b> Rules, digests, quiet-hours summaries and the Automation action skip them, unless an admin ticks "Also send issues that have a security level" on that rule, digest or destination.</li>
-<li>Comments restricted to a role or a group, and Jira Service Management internal notes.</li>
+<li>Comments and work logs restricted to a role or a group, and Jira Service Management internal notes.</li>
+<li>Links to an issue that has a security level: the message would name that issue, so it is not sent. Attachments are announced by file name only; the file never leaves Jira.</li>
 <li>Confluence pages with view restrictions, including pages under a restricted parent page or folder.</li>
 <li>Personal alerts about issues the person is not allowed to see (checked at send time).</li>
 <li>Text typed by people is escaped: nobody can trigger a Google Chat <code>@all</code>, or turn a ticket title into a disguised link, by writing it in an issue, a page or a comment (customers of a service portal included). Only Threadbell's own "open the issue" links are clickable.</li>
