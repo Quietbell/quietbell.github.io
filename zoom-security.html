@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png">
+<title>Security practices: Threadbell: Zoom Team Chat Notifications</title>
+<meta name="description" content="How Threadbell: Zoom Team Chat Notifications protects your Jira data: Atlassian Forge hosting, a single outbound destination, encrypted Zoom credentials, data retention, vulnerability management and incident response.">
+<link rel="canonical" href="https://quietbell.github.io/zoom-security.html">
+<main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="zoom.html">Documentation</a><a href="support.html">Support</a><a href="zoom-security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Security practices</h1>
+<p class="muted">Threadbell: Zoom Team Chat Notifications · Jira Cloud app built on Atlassian Forge · Last updated: 1 December 2026</p>
+<p>This page explains how the app protects your data: where it runs, what it keeps, how it is encrypted, how we find and fix vulnerabilities, and what we do if something goes wrong. Which personal data we process, and why, is covered separately in the <a href="privacy.html">privacy policy</a>.</p>
+
+<h2 id="architecture">Where the app runs</h2>
+<ul>
+<li><b>Atlassian Forge only.</b> The app's code, storage, queues and scheduled jobs run on Atlassian's cloud, next to your Jira site. Quietbell operates no server, no database and no third-party service for this app.</li>
+<li><b>One outbound destination.</b> The app's manifest allows network calls to <code>integrations.zoom.us</code> only, the address of Zoom's Incoming Webhook app. Atlassian enforces this allow-list at the platform level. Before saving a channel, the app also checks that the endpoint has the exact form <code>https://integrations.zoom.us/chat/webhooks/incomingwebhook/…</code>.</li>
+<li><b>Read-only in Jira.</b> Scopes: <code>read:jira-work</code>, <code>read:jira-user</code>, <code>read:servicedesk-request</code>, <code>storage:app</code> and <code>report:personal-data</code>. The app cannot create, edit or delete anything in Jira.</li>
+<li><b>No analytics, tracking or telemetry</b>, in the app or on this site.</li>
+</ul>
+
+<h2 id="data">Data handling</h2>
+<p>When something happens in Jira, the app reads the issue, builds the message the rule asks for, posts it to your Zoom channel and keeps none of its content.</p>
+<div class="scroll"><table>
+<tr><th>Data</th><th>Where</th><th>Kept</th></tr>
+<tr><td>Zoom endpoint URL and verification token</td><td>Forge secret storage (encrypted). Never shown again on screen and never logged: the app only shows "channel …" and the last 6 characters of the endpoint</td><td>Deleted with the rule, digest, Automation destination or personal alert</td></tr>
+<tr><td>Rules, digests, Automation destinations: name, events, filters, schedule, message options</td><td>Forge app storage, on your site</td><td>Until deleted, or until the app is uninstalled</td></tr>
+<tr><td>Personal alerts: Atlassian account ID, chosen alert types, last delivery result</td><td>Forge app storage</td><td>Until the person turns them off; closed Atlassian accounts are erased daily</td></tr>
+<tr><td>Delivery log and settings history: time, rule, issue key, event type, result, error reason, who changed a setting</td><td>Forge app storage</td><td>Up to 500 entries, 30 days</td></tr>
+<tr><td>Markers that stop the same event from being sent twice</td><td>Forge app storage</td><td>1 hour</td></tr>
+<tr><td>Buffers for grouped updates, quiet hours and pause: issue key, comment IDs, names of changed fields</td><td>Forge app storage</td><td>2 hours (grouping), 36 hours (quiet hours, pause)</td></tr>
+</table></div>
+<p><b>Never stored:</b> issue descriptions, comment text, user names, e-mail addresses.</p>
+<p><b>Never sent to Zoom:</b> issues with a security level (unless a Jira admin explicitly allows it for that rule, digest or destination), comments and work logs restricted to a role or a group, Jira Service Management internal notes, links to issues that have a security level, and attachment files (only their names). Personal alerts are sent only about issues the person is allowed to open, checked at send time. Text typed by people is sent as plain text: an issue title or a comment cannot turn into a link.</p>
+
+<h2 id="encryption">Encryption</h2>
+<ul>
+<li><b>In transit:</b> every message goes to Zoom over HTTPS. The verification token travels only in the request's <code>Authorization</code> header, never in a URL or a message. Traffic between Jira and the app stays on Atlassian's platform.</li>
+<li><b>At rest:</b> the Zoom endpoint URL and verification token are kept in Forge secret storage, made for credentials and readable only by the app's own code on your site. All app data is stored and encrypted by Atlassian under Atlassian Cloud's data encryption policies.</li>
+<li><b>No copy elsewhere:</b> Quietbell keeps no copy of your settings, credentials or messages outside your site's Forge storage, and holds no key that could open them.</li>
+</ul>
+
+<h2 id="access">Access control</h2>
+<ul>
+<li>Jira site admins manage rules, digests, Automation destinations and pause.</li>
+<li>Project admins manage only their own project's rules, from <b>Project settings</b>; their delivery log shows only their project's messages.</li>
+<li>Each person manages only their own personal alerts.</li>
+<li>Every function that reads Jira data checks the caller's Jira permissions first. Every settings change is recorded in the settings history with the name of the person who made it.</li>
+</ul>
+
+<h2 id="vulnerabilities">Vulnerability management</h2>
+<ul>
+<li><b>Dependencies:</b> production dependencies are few and are checked with <code>npm audit</code> before every production release; a release with a known high or critical vulnerability is blocked.</li>
+<li><b>Code checks:</b> before every version, an automated check confirms that each function reading Jira data verifies the caller's permissions, and the test suite must pass: unit tests, an end-to-end run on a real Jira site, and a check that a confidential issue is never sent.</li>
+<li><b>Atlassian security programs:</b> the app takes part in Atlassian's Marketplace security programs, which scan each version and track reported vulnerabilities. Every finding is fixed and scanned again before release.</li>
+<li><b>Fast updates:</b> fixes reach every site automatically through Forge; admins have nothing to install.</li>
+<li><b>Secrets out of code:</b> the credentials used to deploy the app are kept out of the source code and its repository.</li>
+</ul>
+
+<h2 id="incidents">Incident response</h2>
+<ol>
+<li>Assess within 4 business hours: what data, which sites, how serious.</li>
+<li>Contain: ship a fix or switch off the affected feature; revoke any exposed credential.</li>
+<li>If a Zoom endpoint or verification token may have leaked, ask the admins concerned to disconnect the channel in Zoom and connect it again (<code>/inc connect jira</code>), which issues a new endpoint and token.</li>
+<li>Notify Atlassian and the affected customers: within 72 hours for a critical issue, otherwise when the fix ships.</li>
+<li>Review within 7 days: cause, fix, and what changes in our practices.</li>
+</ol>
+
+<h2 id="certifications">Certifications</h2>
+<p>Quietbell is a small vendor and holds no security certification of its own, such as SOC 2 or ISO/IEC 27001. The app runs on Atlassian's platform, whose certifications and controls are published in the <a href="https://www.atlassian.com/trust">Atlassian Trust Center</a>; Zoom publishes its own in the <a href="https://www.zoom.com/en/trust/">Zoom Trust Center</a>.</p>
+
+<h2 id="subprocessors">Sub-processors</h2>
+<p>Atlassian (hosting, storage, queues, billing) and Zoom (delivers messages to the channels you connect, under your own agreement with Zoom). Our support mailbox runs on Google Workspace. No other party.</p>
+
+<h2 id="deletion">Deleting data</h2>
+<p>Deleting a rule, digest, destination or personal alert deletes its Zoom endpoint and token at once. Uninstalling the app erases its data under Atlassian's Forge retention rules.</p>
+
+<h2 id="report">Reporting a security issue</h2>
+<p>E-mail <a href="mailto:support@quietbell.app?subject=security">support@quietbell.app</a> with "security" in the subject. We acknowledge within one business day and keep you informed until the fix ships. Please do not post it in the public issue tracker.</p>
+<p class="muted">Related: <a href="privacy.html">privacy policy</a> · <a href="security.html">security and data, all Threadbell apps</a> · <a href="support.html">support</a> · <a href="terms.html">terms</a>.</p>
+<footer class="muted">Threadbell is made by Quietbell. Jira and Atlassian are trademarks of Atlassian. Zoom is a trademark of Zoom Communications, Inc. This site is not affiliated with or endorsed by Atlassian or Zoom.</footer></main>
