@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png">
+<title>Jira to Zoom Team Chat: your options before Connect ends</title>
+<meta name="description" content="Zoom Notifications for Jira runs on Atlassian Connect, which loses support on 31 January 2027. Compare the ways to get Jira updates in Zoom Team Chat and how to switch without a gap.">
+<link rel="canonical" href="https://quietbell.github.io/zoom-notifications-for-jira-connect-end-of-support.html">
+<main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="zoom.html">Zoom documentation</a><a href="guides.html">Guides</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Jira to Zoom Team Chat: your options before Connect ends</h1>
+<p class="muted">Updated 2 December 2026 · 4 min read</p>
+<p>Many teams get their Jira updates in Zoom Team Chat through <b>Zoom Notifications for Jira</b>, the free app Zoom published on the Atlassian Marketplace. It is a Connect app, and Atlassian stops supporting Connect on 31 January 2027. This page sets out the facts, compares the ways to send Jira updates to Zoom Team Chat, and shows how to switch without a gap in your channels.</p>
+
+<h2>The facts, as published</h2>
+<p>Read on the Atlassian Marketplace on 2 December 2026:</p>
+<table>
+<tr><th></th><th>Zoom Notifications for Jira</th></tr>
+<tr><td>Platform</td><td>Atlassian Connect (cloud)</td></tr>
+<tr><td>Latest version</td><td>1.0.1-AC, released 21 July 2019</td></tr>
+<tr><td>Installs</td><td>About 1,100</td></tr>
+<tr><td>Permissions requested</td><td>Read, Write, Act as user, Access email addresses</td></tr>
+<tr><td>Language</td><td>English</td></tr>
+</table>
+<p>About Connect, Atlassian has announced that support ends on 31 January 2027 (<a href="https://community.developer.atlassian.com/t/connect-end-of-support-extended-to-january-31-2027/102002">new date</a>), that afterwards only critical security problems are fixed, and that Connect features can be removed with little notice (<a href="https://www.atlassian.com/blog/developer/announcing-connect-end-of-support-timeline-and-next-steps">timeline</a>). "End of support" is not a switch-off date: the app may keep working for a while. It may also stop one morning. Zoom may well publish a Forge version; if you rely on the app, ask Zoom and keep the answer in writing.</p>
+
+<h2>Three ways to get Jira updates in Zoom Team Chat</h2>
+<div style="overflow-x:auto">
+<table>
+<tr><th></th><th>Zoom Notifications for Jira</th><th>Jira Automation + Incoming Webhook</th><th>Threadbell</th></tr>
+<tr><td>Runs on</td><td>Connect</td><td>Jira itself</td><td>Forge</td></tr>
+<tr><td>Price</td><td>Free</td><td>Included in Jira (Automation limits apply)</td><td>Free up to 10 users, then per user</td></tr>
+<tr><td>Choose events and filters</td><td>Statuses and priorities per subscription</td><td>Anything a rule can express, one rule per case</td><td>Events, projects, issue types, priorities, from/to status, any JQL</td></tr>
+<tr><td>Daily digest of a JQL filter</td><td>No</td><td>With a scheduled rule and a lookup</td><td>Yes, grouped by status, assignee or priority</td></tr>
+<tr><td>Personal alerts (assigned, mentioned, watched)</td><td>No</td><td>One rule per person</td><td>Yes, each person sets their own</td></tr>
+<tr><td>Quiet hours, grouping of rapid updates, pause</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Issues with a security level, restricted comments</td><td>See the vendor</td><td>Your rule decides</td><td>Never sent unless you allow it</td></tr>
+<tr><td>Delivery log and failure warning</td><td>No</td><td>Automation audit log</td><td>Yes</td></tr>
+</table>
+</div>
+<p>Jira Automation is a sound choice for one or two simple messages: point a "Send web request" action at a Zoom Incoming Webhook endpoint. It grows heavy when every team wants its own channel, filter and wording. Zoom's own Jira app for Team Chat is a different tool: it lets people create and update issues from a chat, it is not a notification feed.</p>
+
+<h2>Switch without a gap</h2>
+<ol>
+<li><b>List what you send today.</b> In each Jira project, open Project settings → Zoom integration and write down the channels and the statuses and priorities of each subscription.</li>
+<li><b>Connect the same channels.</b> Add Zoom's free Incoming Webhook app, then in each channel type <code>/inc connect jira</code> in the desktop or mobile app (<a href="zoom.html">step by step</a>).</li>
+<li><b>Recreate the subscriptions as rules.</b> One rule per channel, with the same projects, statuses and priorities. Send a test message.</li>
+<li><b>Run both for a day.</b> Check that every update you expect arrives, then remove the old subscriptions and uninstall the old app.</li>
+</ol>
+<p>Threadbell does not read your old subscriptions: nothing leaves your site for the move, and you choose what comes back.</p>
+
+<h2>Related</h2>
+<ul>
+<li><a href="zoom.html">Threadbell for Zoom Team Chat: documentation</a></li>
+<li><a href="zoom-security.html">Security and data handling (Zoom version)</a></li>
+<li><a href="atlassian-connect-end-of-support-google-chat-jira.html">The same question for Google Chat</a></li>
+</ul>
+<p><a href="https://marketplace.atlassian.com/apps/3161197175?utm_source=quietbell-site&amp;utm_medium=guide&amp;utm_campaign=zoom-connect-end">Get Threadbell for Zoom on the Atlassian Marketplace</a>. Free for up to 10 users.</p>
+<footer class="muted">Threadbell is made by Quietbell. Jira and Atlassian are trademarks of Atlassian. Zoom is a trademark of Zoom Communications, Inc. This site is not affiliated with or endorsed by Atlassian or Zoom. Facts about other apps were read on their public listings on the date shown; tell us at support@quietbell.app if one has changed.</footer></main>
