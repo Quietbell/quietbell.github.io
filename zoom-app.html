@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png"><title>Threadbell app for Zoom – add, use and remove</title><link rel="canonical" href="https://quietbell.github.io/zoom-app.html"><meta name="description" content="How to add the Threadbell app from the Zoom App Marketplace, connect a Zoom Team Chat channel to Jira with /threadbell, and remove the app."><main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="index.html">Documentation</a><a href="zoom-support.html">Support</a><a href="zoom-security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Threadbell app for Zoom</h1>
+<p>The Threadbell app for Zoom posts Jira issue updates in your Zoom Team Chat channels. It works together with <b>Threadbell: Zoom Team Chat Notifications for Jira</b>, the Jira app where you choose which events, from which issues, go to which channel. Threadbell is made by Quietbell.</p>
+<p class="muted">You need both: the Threadbell app in Zoom (free, from the Zoom App Marketplace) and Threadbell in Jira Cloud (<a href="https://marketplace.atlassian.com/apps/3161197175">Atlassian Marketplace</a>, free for up to 10 users).</p>
+
+<h2 id="add">Add the app to Zoom</h2>
+<ol>
+<li>Open the <a href="https://marketplace.zoom.us/">Zoom App Marketplace</a>, search for <b>Threadbell</b> and select <b>Add</b>. If your account requires it, ask your Zoom admin to pre-approve the app first.</li>
+<li>Review the permissions and select <b>Allow</b>. Zoom shows a short confirmation page with the next steps, and the Threadbell bot sends you a welcome message in Team Chat.</li>
+</ol>
+
+<h2 id="use">Connect a channel to Jira</h2>
+<ol>
+<li>In Zoom Team Chat, open the channel that should get Jira updates and add <b>Threadbell</b> to it (channel name → <b>Apps</b> → <b>Add</b>).</li>
+<li>Type <b>/threadbell</b> in the channel. The bot answers with a <b>channel key</b>, which starts with <code>tbz1.</code></li>
+<li>In Jira, open <b>Settings (gear) → Apps → Threadbell: Zoom Team Chat Notifications</b> (Jira admins) or <b>Project settings → Threadbell</b> (project admins). Create a rule and paste the channel key as its destination.</li>
+<li>Select <b>Send a test message</b>. A sample message from Threadbell appears in the channel. Choose the events and filters, then save.</li>
+</ol>
+<p>You can use the same key in several rules, in a daily digest or in a Jira Automation destination. For private alerts, type <b>/threadbell</b> in your chat with the Threadbell bot and paste that key in <b>Apps → Threadbell: My Zoom alerts</b>.</p>
+<p>Everything else (rules, filters, digests, quiet hours, the delivery log) is described in the <a href="zoom.html">Threadbell for Jira documentation</a>.</p>
+
+<h2 id="remove">Remove the app</h2>
+<ol>
+<li>In the <a href="https://marketplace.zoom.us/user/installed">Zoom App Marketplace</a>, open <b>Manage → Added Apps</b>, find <b>Threadbell</b> and select <b>Remove</b>. To take it out of a single channel only, open the channel → <b>Apps</b> and remove Threadbell there.</li>
+<li>Once removed, Zoom no longer accepts messages from Threadbell: the rules that used a channel key show the failure in the Jira <b>Delivery log</b>. Delete those rules in Jira, or give them a new destination.</li>
+</ol>
+<p>Removing the app deletes nothing in Jira and leaves no data with us: the Threadbell app for Zoom stores nothing on our side (see below). To remove the Jira side, uninstall Threadbell from <b>Jira → Apps → Manage apps</b>; its settings are then deleted under Atlassian's Forge rules.</p>
+
+<h2 id="data">What the app receives and stores</h2>
+<ul>
+<li>When you type <b>/threadbell</b>, Zoom sends Threadbell your Zoom account ID, the channel ID and your user ID. Threadbell turns them into the channel key, encrypted, and sends it back in the channel. It keeps nothing.</li>
+<li>The channel key is stored only in your Jira site, as an encrypted secret in Forge storage, like any other destination. Only Threadbell can read it.</li>
+<li>Messages go from your Jira site to Zoom's chatbot API (<code>api.zoom.us</code>). They contain the issue fields your rule chooses: issue key, summary, status, priority, assignee and so on. Issues with a security level are never sent unless the rule allows it.</li>
+<li>Threadbell runs on Atlassian Forge. Quietbell runs no server of its own and has no copy of your channels, messages or Jira data. Details: <a href="privacy.html">privacy policy</a> and <a href="zoom-security.html">security practices</a>.</li>
+</ul>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><b>/threadbell does nothing</b>: Threadbell is not in the channel yet. Add it from the channel's <b>Apps</b> list and type the command again.</li>
+<li><b>"This channel key is not valid"</b> in the Jira delivery log: the key was cut when pasting. Type <b>/threadbell</b> again and paste the whole key.</li>
+<li><b>Zoom refuses the message</b>: the app was removed from Zoom or from the channel. Add it again and use the new key.</li>
+</ul>
+
+<h2 id="support">Support</h2>
+<p>Write to <b>support@quietbell.app</b>. We acknowledge every request within one business day. More help on the <a href="zoom-support.html">support page</a>.</p>
+<footer class="muted">Threadbell is made by Quietbell. Jira and Atlassian are trademarks of Atlassian. Zoom is a trademark of Zoom Communications, Inc. This site is not affiliated with or endorsed by Atlassian or Zoom.</footer></main>
