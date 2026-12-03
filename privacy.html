@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="icon" href="logo-144.png"><title>Threadbell: privacy policy</title><main><nav><img src="logo-144.png" alt=""><b>Threadbell</b><a href="index.html">Documentation</a><a href="guides.html">Guides</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
 <h1>Privacy policy</h1>
-<p class="muted">Last updated: 2 December 2026</p>
+<p class="muted">Last updated: 3 December 2026</p>
 <p>This policy explains what the Threadbell apps for Jira ("the apps"), published by Quietbell ("we"), do with data: <b>Threadbell: Google Chat Notifications for Jira</b> and <b>Threadbell: Zoom Team Chat Notifications for Jira</b>. Where they differ, it says so.</p>
 
 <h2>What the apps store</h2>
@@ -25,7 +25,7 @@
 <p>The apps send data nowhere else. They contain no analytics and no tracking.</p>
 
 <h2 id="zoom-app">Threadbell app for Zoom</h2>
-<p>The Threadbell app on the Zoom App Marketplace lets a Zoom Team Chat channel receive messages from Threadbell for Jira. When someone adds the app or types <b>/threadbell</b>, Zoom sends it that person's Zoom account ID, user ID and the channel ID. The app uses them only to reply in Zoom: a welcome message, or a channel key. The channel key holds those three IDs, encrypted; it is stored only in your Jira site, as an encrypted secret in Forge storage, when you paste it in a rule. The app does not read channel messages, does not store any Zoom data on our side and keeps no Zoom access token. Removing the app from Zoom stops delivery; there is nothing left with us to delete. How to add, use and remove it: <a href="zoom-app.html">Threadbell app for Zoom</a>.</p>
+<p>The Threadbell app on the Zoom App Marketplace lets a Zoom Team Chat channel receive messages from Threadbell for Jira. When someone adds the app or types <b>/threadbell</b>, Zoom sends it that person's Zoom account ID, user ID and the channel ID. The app uses them only to reply in Zoom: a welcome message, or a channel key. The channel key holds those three IDs, encrypted; it is stored only in your Jira site, as an encrypted secret in Forge storage, when you paste it in a rule. The app does not read channel messages, does not store any Zoom data on our side and keeps no Zoom access token. Zoom sends these events to <code>quietbell.app/zoom/bot</code>, a Cloudflare Worker that passes each request unchanged to the app on Atlassian's platform; the Worker stores and logs nothing. Removing the app from Zoom stops delivery; there is nothing left with us to delete. How to add, use and remove it: <a href="zoom-app.html">Threadbell app for Zoom</a>.</p>
 
 <h2>Data we receive from Atlassian</h2>
 <p>As a Marketplace partner we receive from Atlassian the licensing and billing contact details of customers who install an app. We use them only for support, billing questions and important notices about the app.</p>
@@ -40,5 +40,5 @@
 <p>Depending on where you live (for example under the GDPR in the EU and UK, or the CCPA in California), you have the right to access the personal data we hold about you, to have it corrected or deleted, to restrict or object to its use, to receive a copy in a portable format, and to complain to your data protection authority. To exercise any of these rights, write to <a href="mailto:support@quietbell.app">support@quietbell.app</a>. We answer within 30 days and never charge for it. Data stored in your Jira site (rules, destinations, personal alerts) can also be deleted at any time by a Jira admin, or by each person from the personal alerts page.</p>
 
 <h2>Changes</h2>
-<p>We will post changes to this policy on this page and update the date above. 2 December 2026: added the Threadbell app for Zoom (chatbot) and set out your rights in more detail. 27 November 2026: added the Zoom Team Chat app, the change history and the Google user ID for mentions; the delivery log keeps 500 entries.</p>
+<p>We will post changes to this policy on this page and update the date above. 3 December 2026: the Threadbell app for Zoom now receives Zoom's events at quietbell.app, through a Cloudflare Worker that keeps nothing. 2 December 2026: added the Threadbell app for Zoom (chatbot) and set out your rights in more detail. 27 November 2026: added the Zoom Team Chat app, the change history and the Google user ID for mentions; the delivery log keeps 500 entries.</p>
 </main>

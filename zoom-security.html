@@ -66,7 +66,7 @@
 <p>Quietbell is a small vendor and holds no security certification of its own, such as SOC 2 or ISO/IEC 27001. The app runs on Atlassian's platform, whose certifications and controls are published in the <a href="https://www.atlassian.com/trust">Atlassian Trust Center</a>; Zoom publishes its own in the <a href="https://www.zoom.com/en/trust/">Zoom Trust Center</a>.</p>
 
 <h2 id="subprocessors">Sub-processors</h2>
-<p>Atlassian (hosting, storage, queues, billing) and Zoom (delivers messages to the channels you connect, under your own agreement with Zoom). Our support mailbox runs on Google Workspace. No other party.</p>
+<p>Atlassian (hosting, storage, queues, billing) and Zoom (delivers messages to the channels you connect, under your own agreement with Zoom). Cloudflare carries the Threadbell app for Zoom's events from Zoom to Atlassian at <code>quietbell.app/zoom/bot</code>, without storing or logging them. Our support mailbox runs on Google Workspace. No other party.</p>
 
 <h2 id="deletion">Deleting data</h2>
 <p>Deleting a rule, digest, destination or personal alert deletes its Zoom endpoint and token at once. Uninstalling the app erases its data under Atlassian's Forge retention rules.</p>
